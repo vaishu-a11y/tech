@@ -23,6 +23,7 @@ app.use("/api/admin", adminProtected, require("./routes/admin.routes"))
 app.use("/api/user", userProtected, require("./routes/user.routes"))
 
 app.use((req, res, next) => {
+    console.log(req.method, req.url)
     res.sendFile(path.join(__dirname, "dist", "index.html"))
     // res.status(404).json({ message: "Route not found" })
 })
